@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CV Tailor Pro</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0e1a;--card:#121a2d;--bd:#243050;--tx:#e8ecf7;--mu:#8e9ab8;--ac:#6c8cff;--ac2:#a06cff;--ok:#3ddc97;--er:#ff6b7a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 80% -10%,#1b2650,transparent),var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 60px}
+header{text-align:center;margin-bottom:26px}h1{margin:0;font-size:30px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:var(--mu);margin:6px 0 0}
+section{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;margin-bottom:16px}
+h2{margin:0 0 14px;font-size:17px;display:flex;gap:10px;align-items:center}h2 i{font-style:normal;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-radius:8px;width:26px;height:26px;display:grid;place-items:center;font-size:13px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:620px){.g{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:var(--mu);margin-bottom:4px}
+input,select,textarea{width:100%;background:#0c1324;color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);border-color:transparent}textarea{min-height:140px;resize:vertical}
+.full{grid-column:1/-1}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 18px;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));font-weight:600}
+button.s{background:#1b2540;border:1px solid var(--bd);color:var(--tx)}button.s.on{border-color:var(--ac);color:var(--ac)}button:disabled{opacity:.5;cursor:wait}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{margin:0;color:var(--tx);background:#0c1324;border:1px solid var(--bd);border-radius:20px;padding:6px 12px;cursor:pointer;display:flex;gap:6px;align-items:center;width:auto}
+.chips label:has(input:checked){border-color:var(--ac);background:#1a2650}.chips input{width:auto}
+.msg{margin-top:10px;font-size:13px;color:var(--mu)}.msg.er{color:var(--er)}.msg.ok{color:var(--ok)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.req{border:1px dashed var(--ac);background:#0f1730}.tag{font-size:11px;color:var(--ac);margin-left:auto}
+.paper{background:#fff;color:#1d2433;border-radius:8px;padding:30px;font:13px/1.45 Georgia,"Times New Roman",serif;overflow-x:auto}
+.paper h3{margin:0;font-size:24px}.paper .t{color:#4a5670;margin:2px 0 4px;font-size:14px}.paper h4{margin:14px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #c9d0e0;padding-bottom:2px}
+.paper p{margin:3px 0}.paper .h{display:flex;justify-content:space-between;gap:10px;margin-top:8px}.paper .h span{color:#5a6580;font-size:12px}
+.two{display:grid;grid-template-columns:190px 1fr;gap:0;min-width:520px}.side{background:#1f2a44;color:#fff;margin:-30px 0 -30px -30px;padding:30px 16px}.side h4{border-color:#4a5a80}.side .h span{color:#b5c0dc}.main{padding-left:22px}
+[hidden]{display:none!important}#ub{text-align:right;margin-bottom:8px}#ub a{color:var(--ac)}</style></head><body><main>
+<div id="ub" class="msg" hidden><span id="ue"></span> · <a href="#" id="lo">Sign out</a></div>
+<header><h1>CV Tailor Pro</h1><p>Upload your CV, paste the job description, and get a tailored, professional CV in PDF and Word.</p></header>
+
+<section><h2><i>1</i>General Information</h2><div class="g">
+<div><label>Full name *</label><input id="name" autocomplete="name"></div>
+<div><label>Phone number</label><input id="phone" type="tel" autocomplete="tel"></div>
+<div><label>Email *</label><input id="email" type="email" autocomplete="email"></div>
+<div><label>Address</label><input id="addr" autocomplete="street-address"></div></div></section>
+
+<section><h2><i>2</i>Job Description &amp; Requirements</h2>
+<label>Paste the job description and its requirements *</label><textarea id="jd" placeholder="e.g. We are looking for an AI Engineer with strong LLM experience, Python, RAG pipelines, 3+ years..."></textarea>
+<div class="row"><button id="an">Analyze &amp; build custom questions</button><span class="msg" id="jdmsg">The form will adapt to the requirements of this job.</span></div></section>
+
+<section class="req" id="reqS" hidden><h2><i>★</i><span id="reqT">Job-specific questions</span><span class="tag">Generated from the job description</span></h2><div class="g" id="reqF"></div></section>
+
+<section><h2><i>3</i>Specialization &amp; Experience</h2><div class="g">
+<div class="full"><label>Specialization *</label><select id="spec"><option value="">Select your IT specialization...</option></select></div>
+<div class="full"><label>Experience (select all that apply)</label><div class="chips" id="skills"><span class="msg">Choose a specialization first.</span></div></div>
+<div class="full"><label>Other skills or tools (comma separated)</label><input id="other"></div>
+<div><label>Years of experience *</label><select id="yrs"><option value="">Select...</option><option>Fresh graduate / Trainee</option><option>Less than 1 year</option><option>1-2 years</option><option>3-5 years</option><option>6-10 years</option><option>10+ years</option></select></div>
+<div><label>Notes about your experience (optional)</label><input id="notes" placeholder="Key achievements, projects..."></div></div></section>
+
+<section><h2><i>4</i>Attach Your Current CV</h2><label>PDF or Word (.docx) *</label><input id="file" type="file" accept=".pdf,.docx">
+<div class="msg" id="fmsg"></div>
+<div class="row"><button id="gen">Generate my new CV</button><span class="msg" id="gmsg"></span></div></section>
+
+<section id="res" hidden><h2><i>✓</i>Your Tailored CV</h2>
+<div class="row" style="margin:0 0 14px"><button class="s on" data-l="ats">ATS single column</button><button class="s" data-l="mod">Modern two-column</button>
+<button id="dpdf" style="margin-left:auto">Download PDF</button><button id="ddoc">Download Word</button></div>
+<div class="msg" id="dmsg"></div><div class="paper" id="paper"></div></section>
+</main>
+<div id="auth" hidden style="position:fixed;inset:0;z-index:9;background:rgba(5,8,16,.94);display:grid;place-items:center;padding:16px"><section style="width:100%;max-width:380px;margin:0"><h2 id="at">Sign in</h2><label>Email</label><input id="ae" type="email" autocomplete="email"><label style="margin-top:10px">Password (min. 8 characters)</label><input id="ap" type="password" autocomplete="current-password"><div class="row"><button id="ago">Sign in</button><button class="s" id="asw">Create account</button></div><div class="msg" id="amsg"></div></section></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.js"></script>
+<script>
+/* Standalone shim: replaces Claude runtime with your own server (/api/ai) and normal browser downloads */
+window.claude={use:async n=>{
+ if(n=='sample'){const s=async()=>{};s.json=async(prompt,o={})=>{const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,tier:o.modelTier||'default'})});if(r.status==401){showAuth();throw{code:'auth'}}if(r.status==429)throw{code:'rate_limited'};if(!r.ok)throw{code:'error'};return r.json()};return s}
+ if(n=='downloads')return{save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}};
+ return null}};
+
+let mode='in';const A=id=>document.getElementById(id);
+function showAuth(){A('auth').hidden=false}
+function setUser(e){A('ub').hidden=!e;A('ue').textContent=e||''}
+fetch('/api/me').then(r=>r.ok?r.json():Promise.reject()).then(j=>setUser(j.email)).catch(showAuth);
+A('asw').onclick=()=>{mode=mode=='in'?'up':'in';const i=mode=='in';A('at').textContent=A('ago').textContent=i?'Sign in':'Create account';A('asw').textContent=i?'Create account':'I already have an account';A('ap').autocomplete=i?'current-password':'new-password';A('amsg').textContent=''};
+A('ago').onclick=async()=>{const m=A('amsg');m.className='msg';m.textContent='';try{const r=await fetch(mode=='in'?'/api/login':'/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:A('ae').value,password:A('ap').value})}),j=await r.json().catch(()=>({}));if(r.ok){setUser(j.email);A('auth').hidden=true;A('ap').value=''}else{m.className='msg er';m.textContent=j.error||'Something went wrong.'}}catch{m.className='msg er';m.textContent='Network error.'}};
+A('ap').onkeydown=e=>{if(e.key=='Enter')A('ago').click()};
+A('lo').onclick=async e=>{e.preventDefault();await fetch('/api/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});setUser('');showAuth()};
+</script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg=(id,t,c='')=>{const e=$(id);e.textContent=t;e.className='msg '+c};
+const SPEC={
+"Software Development":"Java,C#/.NET,Python,C++,Go,OOP & Design Patterns,REST APIs,Microservices,Git,Unit Testing,Algorithms & Data Structures",
+"Front-End Development":"HTML/CSS,JavaScript,TypeScript,React,Angular,Vue,Next.js,Tailwind,Responsive Design,Accessibility,Web Performance",
+"Back-End Development":"Node.js,Python (Django/FastAPI),Java (Spring),PHP (Laravel),.NET Core,REST & GraphQL,SQL,Redis,Message Queues,Authentication & Security",
+"Full-Stack Development":"React,Node.js,TypeScript,Python,SQL/NoSQL,REST APIs,Docker,CI/CD,Cloud Deployment,Git",
+"Mobile Development":"Android (Kotlin),iOS (Swift),Flutter,React Native,Firebase,App Store Publishing,Mobile UI/UX,REST APIs",
+"AI / Machine Learning / LLM":"Python,LLMs & Prompt Engineering,RAG,Fine-tuning,LangChain,PyTorch,TensorFlow,NLP,Computer Vision,Vector Databases,MLOps,Model Evaluation",
+"Data Science & Analytics":"Python,R,SQL,Pandas/NumPy,Statistics,Power BI,Tableau,Machine Learning,Data Visualization,A/B Testing,Excel",
+"Data Engineering":"SQL,Python,Spark,Airflow,Kafka,ETL/ELT,Data Warehousing,Snowflake,BigQuery,dbt,Data Modeling",
+"Cybersecurity":"Penetration Testing,SOC Operations,SIEM,Incident Response,Network Security,Vulnerability Management,OWASP,Cloud Security,Digital Forensics,ISO 27001,Threat Hunting",
+"Cloud Engineering":"AWS,Azure,Google Cloud,Terraform,Kubernetes,Docker,Serverless,Cloud Networking,IAM,Cost Optimization,Cloud Migration",
+"DevOps / SRE":"CI/CD,Jenkins,GitHub Actions,Docker,Kubernetes,Terraform,Ansible,Linux,Monitoring (Prometheus/Grafana),Bash/Python Scripting,Incident Management",
+"Networking & Infrastructure":"Cisco (CCNA/CCNP),Routing & Switching,Firewalls,VPN,Wi-Fi,Network Monitoring,VoIP,SD-WAN,Load Balancing,Network Design",
+"System Administration":"Windows Server,Linux,Active Directory,VMware/Hyper-V,Backup & Recovery,Microsoft 365,PowerShell,Patch Management,Virtualization",
+"Database Administration":"MySQL,PostgreSQL,SQL Server,Oracle,MongoDB,Performance Tuning,Backup & Replication,Database Security,PL/SQL",
+"QA & Software Testing":"Manual Testing,Test Automation,Selenium,Cypress,Playwright,API Testing (Postman),Performance Testing,Test Planning,Bug Tracking (Jira),ISTQB",
+"UI/UX Design":"Figma,User Research,Wireframing,Prototyping,Design Systems,Usability Testing,Adobe XD,Information Architecture,Accessibility",
+"IT Support & Helpdesk":"Troubleshooting,Windows/macOS Support,Ticketing Systems,Hardware Repair,Remote Support,Active Directory,Microsoft 365,ITIL,Customer Service",
+"ERP / Business Analysis":"Requirements Gathering,SAP,Odoo,Dynamics 365,Process Modeling (BPMN),User Stories,SQL,Stakeholder Management,UAT",
+"Embedded Systems & IoT":"C/C++,Microcontrollers,Arduino/Raspberry Pi,RTOS,MQTT,PCB Basics,Sensors & Protocols,Firmware Development",
+"Game Development":"Unity,Unreal Engine,C#,C++,Game Design,3D Math,Shaders,Multiplayer Networking",
+"Blockchain & Web3":"Solidity,Smart Contracts,Ethereum,Web3.js,Hardhat,DeFi,Security Auditing",
+"IT Project / Product Management":"Agile/Scrum,Jira,Roadmapping,Risk Management,PMP,Budgeting,Stakeholder Communication,Product Discovery",
+"IT Training: Trainee / Internship":"Internship Experience,Bootcamp Graduate,Graduation Project,Hackathons,Open-Source Contributions,Online Certifications,Self-Learning Projects,Technical Workshops Attended",
+"IT Training: Trainer / Instructor":"Curriculum Design,Technical Workshops Delivered,Bootcamp Instruction,Mentoring,Corporate Training,Certification Prep (CompTIA/Cisco/AWS),E-learning Content Creation,Assessment Design"};
+for(const k in SPEC)$('#spec').add(new Option(k,k));
+$('#spec').onchange=e=>{const l=SPEC[e.target.value];$('#skills').innerHTML=l?l.split(',').map(s=>`<label><input type="checkbox" value="${esc(s)}">${esc(s)}</label>`).join(''):'<span class="msg">Choose a specialization first.</span>'};
+
+let reqs=[],cvText='',cvName='',CV=null,layout='ats';
+const getAns=()=>[...document.querySelectorAll('#reqF [data-id]')].map(e=>({question:e.dataset.q,answer:e.value})).filter(a=>a.answer);
+function renderReq(f,old){reqs=f;$('#reqF').innerHTML=f.map(x=>{let i;const o=x.type=='level'?['','None','Beginner','Intermediate','Advanced','Expert']:x.type=='yesno'?['','Yes','No']:x.type=='choice'?['',...(x.options||[])]:null;
+ if(o)i=`<select data-id="${esc(x.id)}" data-q="${esc(x.label)}">${o.map(v=>`<option value="${esc(v)}">${esc(v||'Select...')}</option>`).join('')}</select>`;
+ else i=`<input data-id="${esc(x.id)}" data-q="${esc(x.label)}" ${x.type=='years'?'type="number" min="0" max="40" placeholder="Years"':'placeholder="'+esc(x.hint||'')+'"'}>`;
+ return `<div class="${x.type=='text'?'full':''}"><label>${esc(x.label)}</label>${i}</div>`}).join('');
+ document.querySelectorAll('#reqF [data-id]').forEach(e=>{if(old[e.dataset.id])e.value=old[e.dataset.id]});$('#reqS').hidden=!f.length}
+$('#an').onclick=async()=>{const jd=$('#jd').value.trim();if(jd.length<30)return msg('#jdmsg','Please paste the full job description first.','er');
+ const sample=await claude.use('sample');if(!sample)return msg('#jdmsg','AI analysis is not available in this view.','er');
+ $('#an').disabled=true;msg('#jdmsg','Analyzing the job description...');const old={};document.querySelectorAll('#reqF [data-id]').forEach(e=>old[e.dataset.id]=e.value);
+ try{const r=await sample.json(`Read this job description and create a custom form for a candidate. Return ONLY JSON: {"jobTitle":string,"fields":[{"id":"snake_case","label":"English question","type":"level|years|yesno|choice|text","options":[only for choice],"hint":"short placeholder for text"}]}.
+Make one field per distinct requirement (technologies, domains, skills, certifications, languages, degrees, tools, soft skills, work mode). Use "level" for proficiency (e.g. "Your experience level with LLMs"), "years" for years of experience in a skill, "yesno" for must-have certificates/degrees/availability, "text" for open items. 5 to 12 fields, no duplicates, all in English.
+JOB DESCRIPTION:
+${jd}`,{modelTier:'quick'});
+  const f=(r.fields||[]).filter(x=>x&&x.id&&x.label).slice(0,14);$('#reqT').textContent=r.jobTitle?`Questions for: ${r.jobTitle}`:'Job-specific questions';renderReq(f,old);msg('#jdmsg',`Done. ${f.length} custom questions added below.`,'ok')}
+ catch(e){msg('#jdmsg',e&&e.code=='not_granted'?'Permission was declined.':'Could not analyze right now. Please try again.','er')}$('#an').disabled=false};
+
+$('#file').onchange=async e=>{const f=e.target.files[0];cvText='';cvName='';if(!f)return;cvName=f.name;msg('#fmsg','Reading file...');
+ try{const b=await f.arrayBuffer();if(/\.pdf$/i.test(f.name)){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const p=await pdfjsLib.getDocument({data:b}).promise;for(let i=1;i<=p.numPages;i++){const c=await(await p.getPage(i)).getTextContent();cvText+=c.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('')+'\n'}}
+ else if(/\.docx$/i.test(f.name))cvText=(await mammoth.extractRawText({arrayBuffer:b})).value;else throw 0;
+ if(cvText.trim().length<40)throw 1;msg('#fmsg',`Attached: ${f.name} (${cvText.length.toLocaleString()} characters read)`,'ok')}
+ catch(x){cvText='';msg('#fmsg',x===1?'No readable text found (scanned file?). Please upload a text-based PDF or a Word file.':'Could not read this file. Please upload a PDF or .docx file.','er')}};
+
+$('#gen').onclick=async()=>{const v=id=>$(id).value.trim(),need=[];
+ if(!v('#name'))need.push('name');if(!v('#email'))need.push('email');if(v('#jd').length<30)need.push('job description');if(!v('#spec'))need.push('specialization');if(!v('#yrs'))need.push('years of experience');
+ if(need.length)return msg('#gmsg','Please complete: '+need.join(', ')+'.','er');if(!cvText)return msg('#gmsg','Please attach a readable CV (PDF or Word) first.','er');
+ const sample=await claude.use('sample');if(!sample)return msg('#gmsg','AI generation is not available in this view.','er');
+ const sk=[...document.querySelectorAll('#skills input:checked')].map(e=>e.value);
+ $('#gen').disabled=true;msg('#gmsg','Writing your tailored CV... this can take about 30 seconds.');
+ const data={name:v('#name'),phone:v('#phone'),email:v('#email'),address:v('#addr'),specialization:v('#spec'),selectedExperience:sk,otherSkills:v('#other'),yearsOfExperience:v('#yrs'),notes:v('#notes'),jobSpecificAnswers:getAns()};
+ try{CV=await sample.json(`You are an expert technical recruiter and CV writer. Create a professional, ATS-optimized English CV tailored to the target job.
+RULES: Use ONLY facts found in the ORIGINAL CV or the CANDIDATE FORM. Never invent employers, dates, degrees, numbers or skills. Mirror relevant keywords from the job description where truthful. Start bullets with strong action verbs; keep achievements/metrics only if present in the source. Put the most relevant experience and skills first. Summary: 3 to 4 sentences targeted at the job. Skills grouped by category (max 5 groups). Fix grammar. Use the form data for contact details. Include projects only if present in the source.
+Return ONLY JSON: {"name","title","email","phone","address","links":[],"summary","skills":[{"group","items":[]}],"experience":[{"role","company","period","location","bullets":[]}],"projects":[{"name","bullets":[]}],"education":[{"degree","school","period"}],"certifications":[],"languages":[]}
+JOB DESCRIPTION:
+${v('#jd')}
+CANDIDATE FORM:
+${JSON.stringify(data)}
+ORIGINAL CV:
+${cvText.slice(0,14000)}`,{modelTier:'complex'});
+  show();msg('#gmsg','Your new CV is ready below.','ok');$('#res').scrollIntoView({behavior:'smooth'})}
+ catch(e){msg('#gmsg',e&&e.code=='not_granted'?'Permission was declined.':'Generation failed. Please try again.','er')}$('#gen').disabled=false};
+
+function blocks(c){const B={},add=(k,t,i)=>{if(i.length)B[k]={title:t,items:i}},P=t=>({y:'p',t}),Bl=t=>({y:'b',t});
+ add('contact','Contact',[c.email,c.phone,c.address,...(c.links||[])].filter(Boolean).map(P));
+ add('summary','Professional Summary',c.summary?[P(c.summary)]:[]);
+ add('skills','Skills',(c.skills||[]).map(g=>P(g.group+': '+(g.items||[]).join(', '))));
+ add('experience','Experience',(c.experience||[]).flatMap(e=>[{y:'h',t:[e.role,e.company].filter(Boolean).join(' | '),s:[e.period,e.location].filter(Boolean).join(' | ')},...(e.bullets||[]).map(Bl)]));
+ add('projects','Projects',(c.projects||[]).flatMap(e=>[{y:'h',t:e.name,s:''},...(e.bullets||[]).map(Bl)]));
+ add('education','Education',(c.education||[]).map(e=>({y:'h',t:e.degree,s:[e.school,e.period].filter(Boolean).join(' | ')})));
+ add('certs','Certifications',(c.certifications||[]).map(Bl));add('languages','Languages',(c.languages||[]).map(P));return B}
+const ORD=['summary','skills','experience','projects','education','certs','languages'],SIDE=['contact','skills','education','certs','languages'],MAIN=['summary','experience','projects'];
+function show(){$('#res').hidden=false;const B=blocks(CV),S=k=>!B[k]?'':`<h4>${esc(B[k].title)}</h4>`+B[k].items.map(i=>i.y=='h'?`<p class="h"><b>${esc(i.t)}</b><span>${esc(i.s)}</span></p>`:`<p>${i.y=='b'?'• ':''}${esc(i.t)}</p>`).join('');
+ const head=`<h3>${esc(CV.name)}</h3><div class="t">${esc(CV.title)}</div>`;
+ $('#paper').innerHTML=layout=='ats'?head+`<p>${esc([CV.email,CV.phone,CV.address].filter(Boolean).join('  |  '))}</p>`+ORD.map(S).join(''):`<div class="two"><div class="side">${SIDE.map(S).join('')}</div><div class="main">${head}${MAIN.map(S).join('')}</div></div>`}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{layout=b.dataset.l;document.querySelectorAll('[data-l]').forEach(x=>x.classList.toggle('on',x==b));if(CV)show()});
+
+function mkPDF(){const {jsPDF}=window.jspdf,two=layout=='mod',B=blocks(CV),d=new jsPDF({unit:'pt',format:'a4'}),PH=842,DK=[31,42,68],INK=[30,34,48],MU=[100,110,130];
+ const bg=()=>{if(two){d.setFillColor(...DK);d.rect(0,0,185,PH,'F')}};bg();
+ const mk=(x,w,brk,top)=>{const o={x,w,y:top,t(s,sz=10,b=0,c=INK,gap=3){d.setFont('helvetica',b?'bold':'normal');d.setFontSize(sz);d.setTextColor(...c);for(const l of d.splitTextToSize(String(s||''),w)){if(o.y>PH-48){if(!brk)return;d.addPage();bg();o.y=top}d.text(l,x,o.y);o.y+=sz*1.32}o.y+=gap}};return o};
+ const sec=(o,k,hc,tc,mc,line)=>{const s=B[k];if(!s)return;o.t(s.title.toUpperCase(),10,1,hc,2);if(line){d.setDrawColor(170);d.line(o.x,o.y-3,o.x+o.w,o.y-3);o.y+=3}
+  for(const i of s.items){if(i.y=='h'){o.t(i.t,10.5,1,tc,0);if(i.s)o.t(i.s,9,0,mc,3)}else o.t(i.y=='b'?'• '+i.t:i.t,10,0,tc,2)}o.y+=7};
+ if(!two){const o=mk(48,499,1,56);o.t(CV.name,22,1,INK,0);o.t(CV.title,12,0,MU,2);o.t([CV.email,CV.phone,CV.address].filter(Boolean).join('   |   '),9.5,0,MU,8);ORD.forEach(k=>sec(o,k,INK,INK,MU,1))}
+ else{const s=mk(18,152,0,56);SIDE.forEach(k=>sec(s,k,[140,170,255],[255,255,255],[190,200,225],0));const m=mk(210,340,1,56);m.t(CV.name,22,1,INK,0);m.t(CV.title,12,0,MU,8);MAIN.forEach(k=>sec(m,k,INK,INK,MU,1))}
+ return d}
+function mkDocx(){const D=docx,two=layout=='mod',B=blocks(CV),WH='FFFFFF',INK='1E2230',MU='5A6580';
+ const p=(t,o={})=>new D.Paragraph({spacing:{after:o.a??70},bullet:o.bul?{level:0}:undefined,children:[new D.TextRun({text:t||'',bold:o.b,size:o.s||20,color:o.c||INK})]});
+ const sec=(k,hc,tc,mc)=>{const s=B[k];if(!s)return[];const out=[new D.Paragraph({spacing:{before:160,after:80},border:{bottom:{style:D.BorderStyle.SINGLE,size:4,color:'B0B8CC',space:1}},children:[new D.TextRun({text:s.title.toUpperCase(),bold:true,size:21,color:hc})]})];
+  s.items.forEach(i=>{if(i.y=='h'){out.push(p(i.t,{b:1,c:tc,a:0,s:21}));if(i.s)out.push(p(i.s,{c:mc,s:18}))}else out.push(p(i.t,{c:tc,bul:i.y=='b'}))});return out};
+ const head=[p(CV.name,{b:1,s:44,a:20}),p(CV.title,{c:MU,s:26,a:80})];let kids;
+ if(!two)kids=[...head,p([CV.email,CV.phone,CV.address].filter(Boolean).join('  |  '),{c:MU,a:120}),...ORD.flatMap(k=>sec(k,INK,INK,MU))];
+ else{const nb={style:D.BorderStyle.NONE,size:0,color:WH},bd={top:nb,bottom:nb,left:nb,right:nb};
+  kids=[new D.Table({width:{size:10200,type:D.WidthType.DXA},columnWidths:[3200,7000],borders:D.TableBorders.NONE,rows:[new D.TableRow({children:[
+   new D.TableCell({width:{size:3200,type:D.WidthType.DXA},borders:bd,shading:{type:D.ShadingType.CLEAR,fill:'1F2A44',color:'auto'},margins:{top:160,left:160,right:120,bottom:160},children:SIDE.flatMap(k=>sec(k,'8CAAFF',WH,'BEC8E1'))}),
+   new D.TableCell({width:{size:7000,type:D.WidthType.DXA},borders:bd,margins:{top:160,left:260,right:100},children:[...head,...MAIN.flatMap(k=>sec(k,INK,INK,MU))]})]})]})]}
+ return new D.Document({sections:[{properties:{page:{margin:{top:two?400:900,bottom:600,left:two?400:900,right:two?400:900}}},children:kids}]})}
+const fn=ext=>(CV.name||'CV').replace(/[^\w]+/g,'_')+'_CV.'+ext;
+async function dl(ext,make){if(!CV)return;try{const dls=await claude.use('downloads');if(!dls)return msg('#dmsg','Downloads are not available in this view.','er');msg('#dmsg','Preparing file...');await dls.save({filename:fn(ext),data:await make()});msg('#dmsg','File saved.','ok')}
+ catch(e){msg('#dmsg',e&&e.code=='declined'?'Download cancelled.':'Could not create the file. Please try again.','er')}}
+$('#dpdf').onclick=()=>dl('pdf',()=>mkPDF().output('arraybuffer'));
+$('#ddoc').onclick=()=>dl('docx',()=>docx.Packer.toBlob(mkDocx()));
+</script></body></html>
